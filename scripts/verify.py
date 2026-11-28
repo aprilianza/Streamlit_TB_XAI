@@ -18,7 +18,7 @@ ex = json.loads((ROOT / "examples" / "examples.json").read_text())
 
 for arch in ["ResNet-50", "ViT-B/16"]:
     model, meta = tbxai.load_model(arch)
-    correct, wgs, rolls = 0, [], []
+    correct, wgs = 0, []
     for e in ex:
         img = tbxai.preprocess(Image.open(ROOT / "examples" / "images" / e["file"]), use_clahe=False)
         mask = tbxai.load_mask(Image.open(ROOT / "examples" / "masks" / e["file"]))
@@ -26,7 +26,4 @@ for arch in ["ResNet-50", "ViT-B/16"]:
         pred = int(probs.argmax())
         correct += tbxai.CLASS_NAMES[pred] == e["label"]
         wgs.append(tbxai.weighting_game(tbxai.gradcam(model, arch, img, pred), mask))
-        if arch == "ViT-B/16":
-            rolls.append(tbxai.weighting_game(tbxai.attention_rollout(model, img), mask))
-    print(f"{arch} fold {meta['fold']}: accuracy {correct / len(ex):.4f} | Grad-CAM WG mean {np.mean(wgs):.2f}%"
-          + (f" | Rollout WG mean {np.mean(rolls):.2f}%" if rolls else ""))
+    print(f"{arch} fold {meta['fold']}: accuracy {correct / len(ex):.4f} | Grad-CAM WG mean {np.mean(wgs):.2f}%")

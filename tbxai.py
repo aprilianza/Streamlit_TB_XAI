@@ -5,7 +5,6 @@
 - Models        : torchvision ResNet-50 / ViT-B/16 with a Dropout + Linear 2-class head.
 - Grad-CAM      : target = predicted class; ResNet-50 at layer4[-1] (7x7),
                   ViT-B/16 at encoder.layers[-1].ln_1 (14x14, CLS token dropped).
-- Rollout       : ViT-B/16 Attention Rollout (0.5*A + 0.5*I, row-normalised, all 12 layers).
 - Weighting Game: % of heatmap mass that falls inside the lung mask.
 """
 from __future__ import annotations
@@ -115,40 +114,6 @@ def gradcam(model: nn.Module, arch: str, image_224: Image.Image, target_class: i
                    targets=[ClassifierOutputTarget(int(target_class))])
     return heat[0].astype(np.float32)
 
-
-def attention_rollout(model: nn.Module, image_224: Image.Image) -> np.ndarray:
-    attentions = []
-    originals = [(blk.self_attention, blk.self_attention.forward) for blk in model.encoder.layers]
-
-    def patch(orig):
-        def fwd(query, key, value, **kwargs):
-            kwargs["need_weights"] = True
-            kwargs["average_attn_weights"] = True
-            out, w = orig(query, key, value, **kwargs)
-            attentions.append(w.detach())
-            return out, w
-        return fwd
-
-    for module, orig in originals:
-        module.forward = patch(orig)
-    try:
-        with torch.no_grad():
-            model(_to_tensor(image_224).unsqueeze(0))
-    finally:
-        for module, orig in originals:
-            module.forward = orig
-
-    seq = attentions[0].size(-1)
-    eye = torch.eye(seq).unsqueeze(0)
-    result = eye.clone()
-    for attn in attentions:
-        a_hat = 0.5 * attn + 0.5 * eye
-        a_hat = a_hat / a_hat.sum(dim=-1, keepdim=True)
-        result = torch.bmm(a_hat, result)
-    grid = result[0, 0, 1:].reshape(14, 14).numpy().astype(np.float32)
-    heat = cv2.resize(grid, (IMAGE_SIZE, IMAGE_SIZE), interpolation=cv2.INTER_LINEAR)
-    lo, hi = heat.min(), heat.max()
-    return np.zeros_like(heat) if hi - lo < 1e-12 else (heat - lo) / (hi - lo)
 
 
 def weighting_game(heatmap: np.ndarray, mask: np.ndarray) -> float:
