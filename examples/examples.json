@@ -1,0 +1,357 @@
+[
+ {
+  "file": "1039.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1063.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1069.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1124.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1138.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1144.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1162.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1223.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1230.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1241.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1256.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1273.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1277.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1278.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1290.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1319.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1326.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1364.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1372.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1389.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1396.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1451.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1454.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1506.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1532.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1537.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1543.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1556.png",
+  "label": "normal",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1575.png",
+  "label": "normal",
+  "county": "Montgomery"
+ },
+ {
+  "file": "1586.png",
+  "label": "normal",
+  "county": "Montgomery"
+ },
+ {
+  "file": "1588.png",
+  "label": "normal",
+  "county": "Montgomery"
+ },
+ {
+  "file": "1593.png",
+  "label": "normal",
+  "county": "Montgomery"
+ },
+ {
+  "file": "1616.png",
+  "label": "normal",
+  "county": "Montgomery"
+ },
+ {
+  "file": "1622.png",
+  "label": "normal",
+  "county": "Montgomery"
+ },
+ {
+  "file": "1627.png",
+  "label": "normal",
+  "county": "Montgomery"
+ },
+ {
+  "file": "1683.png",
+  "label": "normal",
+  "county": "Montgomery"
+ },
+ {
+  "file": "1009.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1023.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1034.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1036.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1037.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1074.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1101.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1115.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1131.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1155.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1157.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1166.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1170.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1184.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1185.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1209.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1236.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1249.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1315.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1377.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1381.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1384.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1394.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1436.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1443.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1455.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1458.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1550.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1555.png",
+  "label": "tuberculosis",
+  "county": "Shenzhen"
+ },
+ {
+  "file": "1566.png",
+  "label": "tuberculosis",
+  "county": "Montgomery"
+ },
+ {
+  "file": "1571.png",
+  "label": "tuberculosis",
+  "county": "Montgomery"
+ },
+ {
+  "file": "1582.png",
+  "label": "tuberculosis",
+  "county": "Montgomery"
+ },
+ {
+  "file": "1634.png",
+  "label": "tuberculosis",
+  "county": "Montgomery"
+ },
+ {
+  "file": "1652.png",
+  "label": "tuberculosis",
+  "county": "Montgomery"
+ },
+ {
+  "file": "1666.png",
+  "label": "tuberculosis",
+  "county": "Montgomery"
+ }
+]
