@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+import gc
 from pathlib import Path
 
 import cv2
@@ -82,11 +83,21 @@ def _weight_path(arch: str) -> Path:
 
 
 def load_model(arch: str) -> tuple[nn.Module, dict]:
-    ckpt = torch.load(_weight_path(arch), map_location="cpu", weights_only=False)
-    model = _build(arch)
-    model.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in ckpt["state_dict"].items()})
-    model.eval()
+    """Load with as few copies of the weights in RAM as possible (free hosting has ~1 GB):
+    the file is memory-mapped, the model skeleton is built on the meta device (no random
+    init), and the fp32 tensors are assigned directly instead of copied."""
+    ckpt = torch.load(_weight_path(arch), map_location="cpu", weights_only=False, mmap=True)
+    with torch.device("meta"):
+        model = _build(arch)
+    state = {k: v.float() if v.is_floating_point() else v.clone() for k, v in ckpt["state_dict"].items()}
     meta = {k: v for k, v in ckpt.items() if k != "state_dict"}
+    del ckpt
+    model.load_state_dict(state, assign=True)
+    del state
+    # Inference only: no parameter gradients (Grad-CAM only needs activation gradients).
+    model.requires_grad_(False)
+    model.eval()
+    gc.collect()
     return model, meta
 
 
@@ -110,6 +121,9 @@ def gradcam(model: nn.Module, arch: str, image_224: Image.Image, target_class: i
     else:
         layers, reshape = [model.encoder.layers[-1].ln_1], _vit_reshape
     with GradCAM(model=model, target_layers=layers, reshape_transform=reshape) as cam:
+        # Parameters are frozen, so let the input carry the autograd graph instead.
+        # Activation gradients (what Grad-CAM uses) are unchanged.
+        cam.compute_input_gradient = True
         heat = cam(input_tensor=_to_tensor(image_224).unsqueeze(0),
                    targets=[ClassifierOutputTarget(int(target_class))])
     return heat[0].astype(np.float32)
